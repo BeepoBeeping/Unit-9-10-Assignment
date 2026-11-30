@@ -18,11 +18,6 @@ public class RotationScript : MonoBehaviour
 
         gameObject.transform.rotation = Input.gyro.attitude;
 
-        if (gameObject.transform.rotation.eulerAngles.z >= 90 || gameObject.transform.rotation.eulerAngles.z <= -90)
-        {
-            gameObject.transform.eulerAngles = new Vector3(gameObject.transform.eulerAngles.x, gameObject.transform.eulerAngles.y, 0);
-        }
-
         if (gameObject.transform.rotation.eulerAngles.y >= 0 || gameObject.transform.rotation.eulerAngles.y <= 0)
         {
             gameObject.transform.eulerAngles = new Vector3(gameObject.transform.eulerAngles.x, 0, gameObject.transform.eulerAngles.z);
