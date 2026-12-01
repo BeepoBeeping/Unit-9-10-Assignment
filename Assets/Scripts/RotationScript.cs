@@ -4,19 +4,22 @@ using UnityEngine;
 
 public class RotationScript : MonoBehaviour
 {
-    Gyroscope gyro;
+   
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Input.gyro.enabled = true;
+        
     }
 
     // Update is called once per frame
     void Update()
     {
+        float accelx = Input.acceleration.x;
 
-        gameObject.transform.rotation = Input.gyro.attitude;
+        float angle = Mathf.Asin(accelx) * Mathf.Rad2Deg;
+
+        transform.eulerAngles = new Vector3(0, 0, -angle);
 
         if (gameObject.transform.rotation.eulerAngles.y >= 0 || gameObject.transform.rotation.eulerAngles.y <= 0)
         {

@@ -4,10 +4,11 @@ public class ElevatorScript : MonoBehaviour
 {
 
     Animator anim;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        anim = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -16,8 +17,11 @@ public class ElevatorScript : MonoBehaviour
         
     }
 
-    public void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        anim.Play("Elevate");
+        if (other.tag == "Player")
+        {
+            anim.SetBool("isTrigger", true);
+        }
     }
 }
