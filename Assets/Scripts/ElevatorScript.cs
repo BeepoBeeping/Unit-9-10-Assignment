@@ -4,6 +4,7 @@ public class ElevatorScript : MonoBehaviour
 {
 
     Animator anim;
+    float counter = 6f;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,6 +23,7 @@ public class ElevatorScript : MonoBehaviour
         if (other.tag == "Player")
         {
             anim.SetBool("isTrigger", true);
+            Destroy(gameObject, counter);
         }
     }
 }
