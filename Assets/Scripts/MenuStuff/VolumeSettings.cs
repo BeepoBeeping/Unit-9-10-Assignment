@@ -54,7 +54,7 @@ public class VolumeSettings : MonoBehaviour
         else if (mute)
         {
             mute = false;
-            SetMusicVolume(0.5f);
+            SetMusicVolume(musicSlider.value);
         }
     }
 }

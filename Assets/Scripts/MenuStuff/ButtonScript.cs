@@ -34,4 +34,9 @@ public class ButtonScript : MonoBehaviour
     {
         Time.timeScale = 1;
     }
+
+    public void ButtonNoise()
+    {
+        AudioManager.instance.PlayClip("ButtonClick");
+    }
 }

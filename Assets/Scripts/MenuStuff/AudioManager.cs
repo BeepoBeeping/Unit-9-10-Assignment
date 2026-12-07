@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
-    
+    VolumeSettings vol;
     public static AudioManager instance;
     public Sound[] sounds;
     [SerializeField] AudioMixer mixer;
@@ -66,6 +66,15 @@ public class AudioManager : MonoBehaviour
 
         mixer.SetFloat(VolumeSettings.MIXER_MUSIC, Mathf.Log10(musicVolume) * 20);
         mixer.SetFloat(VolumeSettings.MIXER_SFX, Mathf.Log10(sfxVolume) * 20);
+
+        if (vol.mute == true)
+        {
+            vol.MuteMusic();
+        }
+        else
+        {
+            vol.mute = false;
+        }
     }
 
     /*public void SwitchMusic() // switches music between scenes lmao (im lying)

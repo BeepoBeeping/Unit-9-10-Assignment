@@ -19,6 +19,7 @@ public class PlayerScript : MonoBehaviour
     {
         if (collision.gameObject.tag == "EvilZone")
         {
+            AudioManager.instance.PlayClip("DeathSound");
             SceneManager.LoadScene("Level1");
         }
     }
