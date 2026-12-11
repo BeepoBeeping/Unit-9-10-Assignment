@@ -19,7 +19,6 @@ public class GoalScript : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
-            AudioManager.instance.PlayClip("WinSound");
             SceneManager.LoadScene("WinScene");
         }
 ;
